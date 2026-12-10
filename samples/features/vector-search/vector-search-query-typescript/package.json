@@ -1,0 +1,39 @@
+{
+  "name": "azure-sql-vector-search-typescript",
+  "version": "1.0.0",
+  "description": "Vector search quickstart using TypeScript with Azure SQL Database",
+  "author": "Microsoft",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/microsoft/sql-server-samples",
+    "directory": "samples/features/vector-search/vector-search-query-typescript"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env --import tsx ./src/index.ts",
+    "embed": "node --env-file=.env --import tsx ./src/embed.ts",
+    "build": "node scripts/typecheck.js",
+    "check": "node scripts/typecheck.js --no-emit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@azure/identity": "^4.14.1",
+    "openai": "^6.34.0",
+    "tedious": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.15.0",
+    "eslint": "^10.15.0",
+    "prettier": "^3.9.6",
+    "tsx": "^4.23.13",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.73.0"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  }
+}

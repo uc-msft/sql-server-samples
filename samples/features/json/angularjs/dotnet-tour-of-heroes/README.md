@@ -1,12 +1,14 @@
 # Angular Heroes ASP.NET Core REST Web App
 
-This project contains an implementation of [AngularJS Heroes sample app](https://angular.io/docs/ts/latest/tutorial/) implemented using ASP.NET Core REST API backend that use SQL/JSON functionalities. AngularJs code is modified version of johnpapa [Github sample project](https://github.com/johnpapa/angular2-tour-of-heroes). 
+This project contains an implementation of [AngularJS Heroes sample app](https://angular.io/docs/ts/latest/tutorial/) implemented using ASP.NET Core REST API backend that use SQL/JSON functionalities.
+AngularJs code is modified version of johnpapa [Github sample project](https://github.com/johnpapa/angular2-tour-of-heroes).
 In this example you will see how easily you can integrate Single-page apps implemented using Angular JS with SQL Server 2016 or Azure SQL Database using ASP.NET Core and JSON functions.
 
 ### Contents
 
 [About this sample](#about-this-sample)<br/>
 [Before you begin](#before-you-begin)<br/>
+[Get this sample](#get-this-sample)<br/>
 [Run this sample](#run-this-sample)<br/>
 [Sample details](#sample-details)<br/>
 [Disclaimers](#disclaimers)<br/>
@@ -30,13 +32,40 @@ To run this sample, you need the following prerequisites.
 **Software prerequisites:**
 
 1. SQL Server 2016 (or higher) or an Azure SQL Database
-2. Visual Studio 2015 Update 3 (or higher) or Visual Studio Code Editor with the ASP.NET Core 1.0 (or higher)
+2. Visual Studio 2017 or Visual Studio Code Editor with the ASP.NET Core 1.0/.Net Framework 4.6
 3. .NET Core SDK for [Windows](https://go.microsoft.com/fwlink/?LinkID=827524) or other [operating systems](https://www.microsoft.com/net/core)
 4. Node.js installation [Node.js](https://nodejs.org/en/download/)
 
 **Azure prerequisites:**
 
 1. Permission to create an Azure SQL Database
+
+
+<a name=get-this-sample></a>
+
+## Get this sample
+
+Sample project is placed on SQL Server GitHub repository. You can clone or download repository and locate code
+in samples/features/json/angularjs/dotnet-tour-of-heroes folder.
+
+If you want to clone only this sample (without other samples), run the following commands from Git Bash:
+
+```
+git clone -n https://github.com/Microsoft/sql-server-samples sql-server-samples
+cd sql-server-samples
+git config core.sparsecheckout true
+echo "samples/features/json/angularjs/dotnet-tour-of-heroes/*" >> .git/info/sparse-checkout
+git checkout
+```
+
+Or you can use the following PowerShell script:
+```
+git clone -n https://github.com/Microsoft/sql-server-samples .\sql-server-samples
+cd sql-server-samples
+git config core.sparsecheckout true
+echo samples/features/json/angularjs/dotnet-tour-of-heroes/* | Out-File -append -encoding ascii .git/info/sparse-checkout
+git checkout
+```
 
 <a name=run-this-sample></a>
 
@@ -67,10 +96,10 @@ If your database is hosted on Azure you can add something like:
 
 ### Build and run sample
 
-1. Restore NugetPackages using **dotnet restore** command. This command will create **project.lock.json** file.
+1. Restore NugetPackages using **dotnet restore** command.
 2. Restore npm packages using **npm install** command lines. This command will download packages in **node_modules** folder.
-3. Build project using **dotnet build** command executed from command line (from project root folder) or using Visual Studion 2015. 
-4. Run the sample app using **dotnet run** executed in the command prompt of the project root folder.  
+3. Build project using **dotnet build** command executed from command line (from project root folder) or using Visual Studio 2017.
+4. Run the sample app using **dotnet run** executed in the command prompt of the project root folder.
 
 Sequence of commands is:
 ```
@@ -81,7 +110,8 @@ dotnet run
 ```
 
 ### Run the app
-. Open /index.html Url to see heroes from database. See more details about functionalities in [AngularJS Heroes sample app](https://angular.io/docs/ts/latest/tutorial/) 
+. Open /index.html Url to see heroes from database.
+See more details about functionalities in [AngularJS Heroes sample app](https://angular.io/docs/ts/latest/tutorial/)
 
 <a name=sample-details></a>
 
@@ -102,7 +132,7 @@ You can easily modify this code to fit the architecture of your application.
 
 ## Related Links
 
-You can find more information about the components that are used in this sample on these locations: 
+You can find more information about the components that are used in this sample on these locations:
 - [ASP.NET Core](http://www.asp.net/core).
 - [JSON Support in Sql Server](https://msdn.microsoft.com/en-us/library/dn921897.aspx).
 - [AngularJS Heroes sample app](https://angular.io/docs/ts/latest/tutorial/).

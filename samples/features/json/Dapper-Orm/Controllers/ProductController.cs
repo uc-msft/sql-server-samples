@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,13 +18,13 @@ namespace ProductCatalog.Controllers
         {
             this.connection = connection;
         }
-        
+
         // GET api/Product
         [HttpGet]
         public void Get()
         {
-            var QUERY = 
-@"select ProductID, Name, Color, Price, Quantity, JSON_VALUE(Data, '$.MadeIn') as MadeIn, JSON_QUERY(Tags) as Tags 
+            var QUERY =
+@"select ProductID, Name, Color, Price, Quantity, JSON_VALUE(Data, '$.MadeIn') as MadeIn, JSON_QUERY(Tags) as Tags
     from Product
     FOR JSON PATH";
 
@@ -35,12 +36,12 @@ namespace ProductCatalog.Controllers
         public void Get(int id)
         {
             connection.QueryInto(Response.Body,
-                @"select ProductID, Name, Color, Price, Quantity, JSON_VALUE(Data, '$.MadeIn') as MadeIn, JSON_QUERY(Tags) as Tags 
+                @"select ProductID, Name, Color, Price, Quantity, JSON_VALUE(Data, '$.MadeIn') as MadeIn, JSON_QUERY(Tags) as Tags
                     from Product
                     where ProductID = @id
                     FOR JSON PATH, WITHOUT_ARRAY_WRAPPER", new { id }, defaultOutput: "{}");
         }
-    
+
         // POST api/Product
         [HttpPost]
         public async Task Post()
@@ -96,5 +97,25 @@ from Product
 group by Color
 FOR JSON PATH");
         }
+
+        // GET api/Product/Report2
+        [HttpGet("ORM")]
+        public List<Product> ORM()
+        {
+            var products = connection.Query<Product>(@"select * from Product");
+            return products.AsList();
+        }
+    }
+
+    public class Product
+    {
+        public int ProductID;
+        public string Name;
+        public string Color;
+        public string Size;
+        public double Price;
+        public int Quantity;
+        public object Data;
+        public string[] Tags;
     }
 }

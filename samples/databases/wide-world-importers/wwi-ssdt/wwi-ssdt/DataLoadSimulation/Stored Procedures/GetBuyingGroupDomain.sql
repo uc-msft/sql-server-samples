@@ -12,12 +12,12 @@ Notes:
 
 Usage:
   DECLARE @myDomain AS NVARCHAR(256)
-  EXEC [DataLoadSimulation].[GetBuyingGroupDomain] 
+  EXEC [DataLoadSimulation].[GetBuyingGroupDomain]
       @BuyingGroup = 'Woodgrove Bank'
     , @WebDomain   = @myWebDomain OUTPUT
     , @EmailDomain = @myEmailDomain OUTPUT
   SELECT @myURL
-  
+
 */
 
   DECLARE @urls AS TABLE ( BuyingGroupName NVARCHAR(50)
@@ -72,7 +72,7 @@ Usage:
   SET @WebDomain = N'N/A'
   SET @EmailDomain = N'N/A'
   SELECT @WebDomain = WebDomain, @EmailDomain = EmailDomain
-    FROM @URLS
+    FROM @urls
    WHERE BuyingGroupName = @BuyingGroup
 
 END

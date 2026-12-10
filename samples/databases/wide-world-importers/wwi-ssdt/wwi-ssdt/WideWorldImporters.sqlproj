@@ -8,7 +8,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectVersion>4.1</ProjectVersion>
     <ProjectGuid>{9e972c93-0716-4442-97fc-72c52c2c5aaa}</ProjectGuid>
-    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlAzureV12DatabaseSchemaProvider</DSP>
     <OutputType>Database</OutputType>
     <RootPath>
     </RootPath>
@@ -17,7 +17,7 @@
     <ModelCollation>1033,CI</ModelCollation>
     <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
     <DeployToDatabase>True</DeployToDatabase>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <TargetLanguage>CS</TargetLanguage>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <SqlServerVerification>False</SqlServerVerification>
@@ -85,6 +85,7 @@
     <EnableFullTextSearch>True</EnableFullTextSearch>
     <DefaultFilegroup>USERDATA</DefaultFilegroup>
     <TargetDatabase>WideWorldImporters</TargetDatabase>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <OutputPath>bin\Release\</OutputPath>
@@ -148,6 +149,9 @@
     <Folder Include="DataLoadSimulation\Tables" />
     <Folder Include="dbo" />
     <Folder Include="dbo\Tables" />
+    <Folder Include="WebApi" />
+    <Folder Include="WebApi\Views" />
+    <Folder Include="WebApi\Stored Procedures" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Warehouse\Tables\Colors.sql">
@@ -306,6 +310,7 @@
       <AnsiNulls>On</AnsiNulls>
       <QuotedIdentifier>On</QuotedIdentifier>
     </Build>
+    <Build Include="Application\Tables\Logs.sql" />
     <Build Include="Sales\Tables\SpecialDeals.sql">
       <AnsiNulls>On</AnsiNulls>
       <QuotedIdentifier>On</QuotedIdentifier>
@@ -339,14 +344,6 @@
       <QuotedIdentifier>On</QuotedIdentifier>
     </Build>
     <Build Include="Sales\Tables\CustomerCategories_Archive.sql">
-      <AnsiNulls>On</AnsiNulls>
-      <QuotedIdentifier>On</QuotedIdentifier>
-    </Build>
-    <Build Include="Website\Views\Suppliers.sql">
-      <AnsiNulls>On</AnsiNulls>
-      <QuotedIdentifier>On</QuotedIdentifier>
-    </Build>
-    <Build Include="Website\Views\Customers.sql">
       <AnsiNulls>On</AnsiNulls>
       <QuotedIdentifier>On</QuotedIdentifier>
     </Build>
@@ -694,6 +691,107 @@
     <Build Include="DataLoadSimulation\Stored Procedures\PopulateColdRoomTemperatures_temp.sql" />
     <Build Include="dbo\Tables\SampleVersion.sql" />
     <Build Include="Application\Stored Procedures\Configuration_PrepareForAzureStandard.sql" />
+    <Build Include="DataLoadSimulation\Tables\SeasonVariation.sql" />
+    <Build Include="Security\WebApi.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateInvoiceFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateTransactionTypeFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertTransactionTypesFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteTransactionType.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateSupplierTransactionFromJson.sql">
+      <QuotedIdentifier>On</QuotedIdentifier>
+    </Build>
+    <Build Include="WebApi\Stored Procedures\UpdateSupplierFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertSuppliersFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteSupplier.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateSupplierCategoryFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertSupplierCategoriesFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteSupplierCategory.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateStockItemFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertStockItemsFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteStockItem.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateStockGroupFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertStockGroupsFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteStockGroup.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateStateProvinceFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertStateProvincesFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteStateProvince.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateSpecialDealFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteBuyingGroup.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertBuyingGroupsFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateBuyingGroupFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteCity.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertCitiesFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateCityFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteColor.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertColorsFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateColorFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteCountry.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertCountriesFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateCountryFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteCustomerCategory.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertCustomerCategoriesFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateCustomerCategoryFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeleteCustomer.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertCustomersFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateCustomerFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateCustomerTransactionFromJson.sql">
+      <QuotedIdentifier>On</QuotedIdentifier>
+    </Build>
+    <Build Include="WebApi\Stored Procedures\DeleteDeliveryMethod.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertDeliveryMethodsFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateDeliveryMethodFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeletePackageType.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertPackageTypesFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdatePackageTypeFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\DeletePaymentMethod.sql" />
+    <Build Include="WebApi\Stored Procedures\InsertPaymentMethodsFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdatePaymentMethodFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdatePurchaseOrderFromJson.sql" />
+    <Build Include="WebApi\Stored Procedures\UpdateSalesOrderFromJson.sql" />
+    <Build Include="WebApi\Views\SupplierTransactions.sql" />
+    <Build Include="WebApi\Views\Cities.sql" />
+    <Build Include="WebApi\Views\Customers.sql">
+      <AnsiNulls>On</AnsiNulls>
+      <QuotedIdentifier>On</QuotedIdentifier>
+    </Build>
+    <Build Include="WebApi\Views\CustomerTransactions.sql" />
+    <Build Include="WebApi\Views\Invoices.sql" />
+    <Build Include="WebApi\Views\PurchaseOrderLines.sql" />
+    <Build Include="WebApi\Views\PurchaseOrders.sql" />
+    <Build Include="WebApi\Views\SalesOrderLines.sql" />
+    <Build Include="WebApi\Views\SalesOrders.sql" />
+    <Build Include="WebApi\Views\SpecialDeals.sql" />
+    <Build Include="WebApi\Views\StateProvinces.sql" />
+    <Build Include="WebApi\Views\StockItems.sql" />
+    <Build Include="WebApi\Views\Suppliers.sql">
+      <AnsiNulls>On</AnsiNulls>
+      <QuotedIdentifier>On</QuotedIdentifier>
+    </Build>
+    <Build Include="Website\Views\Customers.sql">
+      <AnsiNulls>On</AnsiNulls>
+      <QuotedIdentifier>On</QuotedIdentifier>
+    </Build>
+    <Build Include="Website\Views\Suppliers.sql">
+      <AnsiNulls>On</AnsiNulls>
+      <QuotedIdentifier>On</QuotedIdentifier>
+    </Build>
+    <Build Include="WebApi\Stored Procedures\SearchForStockItems.sql">
+      <AnsiNulls>On</AnsiNulls>
+      <QuotedIdentifier>On</QuotedIdentifier>
+    </Build>
+    <Build Include="WebApi\Stored Procedures\Login.sql" />
+    <Build Include="WebApi\Views\BuyingGroups.sql" />
+    <Build Include="WebApi\Views\StockGroups.sql" />
+    <Build Include="WebApi\Views\Colors.sql" />
+    <Build Include="WebApi\Views\PackageTypes.sql" />
+    <Build Include="WebApi\Views\Countries.sql" />
+    <Build Include="WebApi\Views\CustomerCategories.sql" />
+    <Build Include="WebApi\Views\SupplierCategories.sql" />
+    <Build Include="WebApi\Views\TransactionTypes.sql" />
+    <Build Include="WebApi\Views\DeliveryMethods.sql" />
+    <Build Include="WebApi\Views\PaymentMethods.sql" />
+    <Build Include="DataLoadSimulation\Stored Procedures\PopulateDataTo180DaysAgo.sql" />
+    <Build Include="DataLoadSimulation\Stored Procedures\PopulateOneDayOfHistory.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="PostDeploymentScripts\Script.PostDeployment1.sql" />
@@ -748,5 +846,8 @@
     <None Include="PostDeploymentScripts\pds150-ins-app-cities.sql" />
     <None Include="PostDeploymentScripts\pds105-ins-dls-ficticiousnamepool.sql" />
     <None Include="PostDeploymentScripts\pds106-ins-dls-areacode.sql" />
+    <None Include="PostDeploymentScripts\pds400-ins-unkown-orderline.sql" />
+    <None Include="PostDeploymentScripts\pds410-update-archive-tables.sql" />
+    <None Include="WideWorldImporters.publish.xml" />
   </ItemGroup>
 </Project>
